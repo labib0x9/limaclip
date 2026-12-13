@@ -15,6 +15,63 @@ machines and acts as both a read-only WebSocket server and a pulling client.
   overwrites and ping-pong.
 - Clipboard contents are never logged or shown.
 
+## Quick start
+
+Do steps 1–4 once on each machine (the Mac and the Linux PC). After that, only
+the start and stop commands are needed. Details for each step are in the
+sections below.
+
+**1. Build**
+
+```sh
+wails3 build                  # creates bin/limaclip
+```
+
+**2. Create the config**
+
+```sh
+openssl rand -hex 32          # run once; use the same token on both machines
+mkdir -p ~/.config/limaclip
+nano ~/.config/limaclip/config.json
+```
+
+```json
+{
+  "listen_port": 8787,
+  "peer_host": "OTHER-MACHINE-IP",
+  "peer_port": 8787,
+  "token": "the-token-from-above"
+}
+```
+
+Find a machine's IP with `ipconfig getifaddr en0` (macOS) or `ip -4 addr`
+(Linux).
+
+**3. Install the service**
+
+```sh
+service/install.sh
+```
+
+**4. Start, stop, and read errors**
+
+| | macOS | Linux |
+|---|---|---|
+| start | `launchctl kickstart gui/$(id -u)/com.limaclip` | `systemctl --user start limaclip` |
+| stop | `launchctl kill TERM gui/$(id -u)/com.limaclip` | `systemctl --user stop limaclip` |
+| errors | `tail -f ~/Library/Logs/limaclip.log` | `journalctl --user -u limaclip -f` |
+
+After you start it, the Sync button appears. Drag it by the dotted grip to move
+it. Click it: green means the sync worked, red means it failed, so check the
+log.
+
+- On first start macOS may ask to allow incoming connections: allow it. On
+  Linux, open TCP port 8787 in the firewall if needed.
+- After a rebuild there is no need to reinstall: stop the service and start it
+  again.
+- Quick test without the service: `./bin/limaclip` prints errors in the
+  terminal; Ctrl+C stops it.
+
 ## How it works
 
 ```
