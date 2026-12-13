@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- launchd agent for LimaClip (macOS).
+     Installed by service/install.sh, which replaces @BIN@ and @LOG@.
+     It does not start at login; start and stop it with the commands in
+     service/install.sh's output or the README. -->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.limaclip</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>@BIN@</string>
+    </array>
+    <key>RunAtLoad</key>
+    <false/>
+    <key>ProcessType</key>
+    <string>Interactive</string>
+    <key>StandardOutPath</key>
+    <string>@LOG@</string>
+    <key>StandardErrorPath</key>
+    <string>@LOG@</string>
+</dict>
+</plist>

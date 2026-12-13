@@ -1,0 +1,64 @@
+/* A small floating bar: a drag grip and the Sync button.
+   The window size in main.go (116 x 44) matches this layout. */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+html,
+body {
+    height: 100%;
+    background: transparent;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.bar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 100%;
+    padding: 4px;
+    border-radius: 10px;
+    background: #12141a;
+    /* Dragging anywhere on the bar outside the button moves the window. */
+    --wails-draggable: drag;
+    cursor: grab;
+}
+
+.grip {
+    width: 12px;
+    height: 20px;
+    background-image: radial-gradient(circle, #5b6272 1.5px, transparent 1.6px);
+    background-size: 6px 6px;
+}
+
+.sync {
+    flex: 1;
+    height: 100%;
+    border: 0;
+    border-radius: 7px;
+    background: #4b5263;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    --wails-draggable: no-drag;
+    transition: background-color 0.15s;
+}
+
+.sync.busy {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.sync.ok {
+    background: #16a34a;
+}
+
+.sync.fail {
+    background: #dc2626;
+}
